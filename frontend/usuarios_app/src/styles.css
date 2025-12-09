@@ -1,0 +1,278 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #e5e5e5;
+  padding: 20px 0;
+}
+
+/* App container - simulates mobile screen */
+#root {
+  max-width: 390px;
+  width: 390px;
+  height: 844px; /* iPhone 14 Pro height */
+  margin: 20px auto;
+  background-color: white;
+  position: relative;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border-radius: 40px;
+}
+
+/* App wrapper - inner container */
+.app-wrapper {
+  height: 100%;
+  position: relative;
+}
+
+/* Status bar */
+.status-bar {
+  height: 44px;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.status-bar-time {
+  flex: 1;
+  color: #000;
+}
+
+.status-bar-icons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 18px;
+  color: #000;
+}
+
+/* Header with search bar */
+.app-header {
+  padding: 16px 20px 8px;
+  background-color: white;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: #f0f0f0;
+  border-radius: 10px;
+  padding: 10px 15px;
+  margin-bottom: 16px;
+}
+
+.search-bar input {
+  border: none;
+  background: transparent;
+  outline: none;
+  flex: 1;
+  font-size: 16px;
+  color: #999;
+  margin-left: 8px;
+}
+
+.search-icon {
+  color: #999;
+  font-size: 18px;
+}
+
+/* Back button */
+.back-button {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #333;
+  cursor: pointer;
+  padding: 8px;
+  margin-bottom: 12px;
+}
+
+/* Main title */
+.main-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #4c4cff;
+  text-align: center;
+  margin: 20px 0 20px;
+}
+
+/* Main content wrapper - scrollable area */
+.app-content {
+  position: absolute;
+  top: 330px;
+  bottom: 70px;
+  left: 0;
+  right: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Empty state container */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 20px;
+  text-align: center;
+}
+
+.empty-state-image {
+  width: 200px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.empty-state-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.5;
+  margin-bottom: 80px;
+  max-width: 280px;
+}
+
+/* Load button (mostrar usuarios) */
+.load-button {
+  background-color: #5858ff;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 60px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  box-shadow: 0 4px 12px rgba(88, 88, 255, 0.3);
+}
+
+.load-button:hover {
+  background-color: #4646e6;
+}
+
+.load-button:active {
+  transform: scale(0.98);
+}
+
+/* User list */
+.user-list {
+  list-style: none;
+  padding: 20px 16px 100px 16px;
+  margin: 0;
+}
+
+/* User item */
+.user-item {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  background-color: white;
+  border: 2px solid #f7f7f9;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 8px rgba(88, 88, 255, 0.15);
+}
+
+.user-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(88, 88, 255, 0.25);
+}
+
+.user-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 16px;
+  border: 2px solid #f7f7f9;
+  background-color: #f0f0f0;
+  flex-shrink: 0;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.user-birthdate {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Bottom navigation */
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: white;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0 20px;
+  border-radius: 0 0 40px 40px;
+  z-index: 10;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #5858ff;
+  font-size: 28px;
+  padding: 8px 20px;
+  transition: opacity 0.2s;
+}
+
+.nav-item:hover {
+  opacity: 0.7;
+}
+
+.nav-item.inactive {
+  color: #999;
+}
+
+/* Responsive adjustments */
+@media (max-width: 390px) {
+  #root {
+    max-width: 100%;
+  }
+  
+  .bottom-nav {
+    max-width: 100%;
+  }
+}
+
+/* Loading state */
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 16px;
+}
